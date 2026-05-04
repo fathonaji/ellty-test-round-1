@@ -1,0 +1,224 @@
+:root {
+  --card-white: #ffffff;
+  --text-main: #1f2128;
+  --line-gray: #cdcdcd;
+  --line-light: #eeeeee;
+  --tick-muted: #e3e3e3;
+  --tick-neutral: #878787;
+  --checkbox-hover-border: #bdbdbd;
+  --checkbox-blue: #2469f6;
+  --checkbox-blue-press: #5087f8;
+  --button-default: #ffce22;
+  --button-hover: #ffd84d;
+}
+
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+}
+
+.page-selector-card {
+  display: flex;
+  flex-direction: column;
+  width: 370px;
+  height: 326px;
+  border: 1px solid var(--line-light);
+  border-radius: 6px;
+  background: var(--card-white);
+  box-shadow:
+    0 8px 15px 0 rgb(20 20 20 / 12%),
+    0 0 4px 0 rgb(20 20 20 / 10%);
+}
+
+.page-selector-card__top {
+  padding-top: 10px;
+}
+
+.page-selector-card__list {
+  overflow-y: auto;
+  width: 370px;
+  scrollbar-width: none;
+  height: 164px;
+}
+.page-selector-card__list::-webkit-scrollbar {
+  display: none;
+}
+
+.page-selector-card__bottom {
+  padding-bottom: 10px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 370px;
+  height: 42px;
+  padding: 8px 15px 8px 22px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-row__label {
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+}
+
+.checkbox__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.checkbox__control {
+  position: absolute;
+  top: 6.5px;
+  left: 6px;
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border: 1px solid var(--line-gray);
+  border-radius: 6px;
+  background: var(--card-white);
+  transition:
+    background-color 80ms linear,
+    border-color 80ms linear,
+    box-shadow 80ms linear;
+}
+
+.checkbox__tick {
+  width: 15.64px;
+  height: 11.04px;
+}
+
+.checkbox__tick path {
+  stroke: transparent;
+  stroke-width: 1px;
+  transition: stroke 80ms linear;
+}
+
+.checkbox-row:hover
+  .checkbox__input:not(:checked):not(:disabled)
+  + .checkbox__control {
+  border-color: var(--checkbox-hover-border);
+}
+
+.checkbox-row:hover
+  .checkbox__input:not(:checked):not(:disabled)
+  + .checkbox__control
+  .checkbox__tick
+  path {
+  stroke: var(--tick-muted);
+}
+
+.checkbox__input:focus-visible:not(:checked):not(:disabled)
+  + .checkbox__control {
+  border-color: var(--checkbox-hover-border);
+  box-shadow: 0 0 0 3px rgb(36 105 246 / 20%);
+}
+
+.checkbox__input:focus-visible:not(:checked):not(:disabled)
+  + .checkbox__control
+  .checkbox__tick
+  path {
+  stroke: var(--tick-neutral);
+}
+
+.checkbox__input:disabled + .checkbox__control {
+  border-color: var(--checkbox-hover-border);
+}
+
+.checkbox__input:disabled + .checkbox__control .checkbox__tick path {
+  stroke: var(--tick-muted);
+}
+
+.checkbox__input:checked + .checkbox__control {
+  border-color: var(--checkbox-blue);
+  background: var(--checkbox-blue);
+}
+
+.checkbox__input:checked + .checkbox__control .checkbox__tick path {
+  stroke: var(--card-white);
+}
+
+.checkbox-row:hover
+  .checkbox__input:checked:not(:disabled)
+  + .checkbox__control {
+  border-color: var(--checkbox-blue-press);
+  background: var(--checkbox-blue-press);
+}
+
+.checkbox__input:active + .checkbox__control,
+.checkbox-row:active
+  .checkbox__input:checked:not(:disabled)
+  + .checkbox__control,
+.checkbox-row:active
+  .checkbox__input:not(:checked):not(:disabled)
+  + .checkbox__control {
+  border-color: var(--checkbox-blue-press);
+  background: var(--checkbox-blue-press);
+}
+
+.checkbox-row:active
+  .checkbox__input:not(:checked):not(:disabled)
+  + .checkbox__control
+  .checkbox__tick
+  path {
+  stroke: var(--card-white);
+}
+
+.checkbox__input:focus-visible:checked:not(:disabled) + .checkbox__control {
+  border: 3px solid var(--checkbox-blue);
+  box-shadow: 0 0 0 3px rgb(36 105 246 / 20%);
+}
+
+.divider-row {
+  display: flex;
+  align-items: center;
+  width: 370px;
+  height: 20px;
+  padding: 10px 15px;
+}
+
+.divider {
+  width: 340px;
+  height: 0;
+  border-top: 0.7px solid var(--line-gray);
+}
+
+.done-button {
+  display: block;
+  width: 340px;
+  height: 40px;
+  margin: 10px 15px 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--button-default);
+  padding: 10px 20px;
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 80ms linear;
+}
+
+.done-button:hover {
+  background: var(--button-hover);
+}
+
+.done-button:active {
+  background: var(--button-default);
+}
