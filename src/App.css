@@ -10,12 +10,14 @@
   --checkbox-blue-press: #5087f8;
   --button-default: #ffce22;
   --button-hover: #ffd84d;
+  --text-red: #ff0000;
 }
 
 .app-shell {
-  display: grid;
+  display: flex;
   min-height: 100vh;
-  place-items: center;
+  flex-direction: column;
+  align-items: center;
 }
 
 .page-selector-card {
@@ -29,10 +31,8 @@
   box-shadow:
     0 8px 15px 0 rgb(20 20 20 / 12%),
     0 0 4px 0 rgb(20 20 20 / 10%);
-}
-
-.page-selector-card__top {
-  padding-top: 10px;
+  padding: 10px 0;
+  margin-top: 85px;
 }
 
 .page-selector-card__list {
@@ -40,13 +40,11 @@
   width: 370px;
   scrollbar-width: none;
   height: 164px;
+  margin-top: -1px;
+  margin-left: -1px;
 }
 .page-selector-card__list::-webkit-scrollbar {
   display: none;
-}
-
-.page-selector-card__bottom {
-  padding-bottom: 10px;
 }
 
 .checkbox-row {
@@ -203,7 +201,7 @@
   display: block;
   width: 340px;
   height: 40px;
-  margin: 10px 15px 0;
+  margin: 10px 15px;
   border: 0;
   border-radius: 4px;
   background: var(--button-default);
@@ -222,3 +220,17 @@
 .done-button:active {
   background: var(--button-default);
 }
+/* 
+.app-note {
+  font-size: 24px;
+  width: 386px;
+  height: 62px;
+  text-align: center;
+  line-height: 1.3;
+  color: #ff0000;
+  margin-top: 92px;
+}
+
+.app-note__label {
+  font-weight: 700;
+} */

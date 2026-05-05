@@ -43,6 +43,11 @@ function App() {
         pages={pages}
         selectedPages={selectedPages}
       />
+      {/* 
+      <p className="app-note">
+        <span className="app-note__label">Note:</span> Run the prototype to see
+        what you should get as a result.
+      </p> */}
     </main>
   );
 }
